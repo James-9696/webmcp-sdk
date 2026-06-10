@@ -18,6 +18,7 @@
 | 平台 | 状态 | 详细文档 |
 |------|------|---------|
 | 掘金 (Juejin) | ✅ 已支持 | [publish-article-in-juejin.md](./publish-article-in-juejin.md) |
+| 开源中国 OpenTiny (OSChina) | ✅ 已支持 | [publish-article-in-oschina.md](./publish-article-in-oschina.md) |
 | 小红书 (XiaoHongShu) | 🚧 规划中 | 见下方"平台扩展规划" |
 
 ---
@@ -65,6 +66,19 @@ webmcp-cli run page-agent-tool -f ./args.json
 ### 3. index: 0 的 falsy 判断陷阱
 
 旧版 `page-agent-tool` 中曾有 `!args.index` 作为校验的 Bug，导致 `index: 0` 时报错"缺少索引"。遇到此问题时改用 `executeJavascript` 操作首个元素，或升级到已修复的版本。
+
+---
+
+## 各平台特殊说明
+
+### 开源中国 OpenTiny (OSChina)
+
+- **核心机制**：强制草稿审核流程，所有文章必须先保存草稿，人工审核通过后才能批量发布
+- **编辑器支持**：Markdown（CodeMirror）+ 富文本（TinyMCE/UEditor/CKEditor）双模式自动检测
+- **必填项自动处理**：发布弹窗中的摘要、封面、原创声明、阅读权限等可自动填充
+- **批量发布**：支持获取草稿列表后逐个打开、检查必填项、自动填充、发布
+- **详细文档**：[publish-article-in-oschina.md](./publish-article-in-oschina.md)
+
 
 ---
 

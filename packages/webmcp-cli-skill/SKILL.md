@@ -145,17 +145,37 @@ webmcp-cli run page-agent-tool '{"action": "browserState"}' -t <targetId>
 | ---------------- | ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
 | `excalidraw.com` | `excalidraw_execute_command`        | **当当前页面 URL 包含 `excalidraw.com` 且需要绘制或操作画布元素时，请阅读 [domains/excalidraw.md](domains/excalidraw.md)。**                |
 | `juejin.cn`      | `create_article`                    | **当需要在掘金平台发布文章、填充内容或操作编辑器时，请阅读 [domains/publish-article-in-juejin.md](domains/publish-article-in-juejin.md)。** |
+| `my.oschina.net` | `oschina_fill_title`, `oschina_save_draft`, `oschina_publish_with_confirm` 等 | **当需要在开源中国 OpenTiny 社区发布文章、保存草稿或批量发布已审核文章时，请阅读 [domains/publish-article-in-oschina.md](domains/publish-article-in-oschina.md)。** |
 | `www.baidu.com`  | `baidu_search`, `baidu_get_results` | 无需子 Skill；工具的描述已能说明用途。                                                                                                      |
 
 在各自的域名中，可以调用相应的网页工具：
 
 ```bash
+# 在开源中国 OpenTiny 社区填充标题并保存草稿
+webmcp-cli run oschina_fill_title '{"title": "你的幽默风趣技术标题"}'
+webmcp-cli run oschina_save_draft '{}'
+
+# 审核后批量发布
+webmcp-cli run oschina_get_draft_list '{}'
+webmcp-cli run oschina_publish_with_confirm '{}'
+
 # 在excalidraw网页中，获取画布元素
 webmcp-cli run excalidraw_execute_command '{"eventName": "getSceneElements"}'
 
 # 在掘金上发布新文章的工具
 webmcp-cli run create_article '{"title": "文章标题", "content": "文章的正文的base64编码"}'
 ```
+
+### 何时阅读 `domains/publish-article-in-oschina.md`
+
+若满足以下 **任一** 条件，请阅读 [domains/publish-article-in-oschina.md](domains/publish-article-in-oschina.md)：
+
+- 用户要求在开源中国 OpenTiny 社区（`https://my.oschina.net/u/6769809`）发布技术文章。
+- 当前页面 URL 包含 `my.oschina.net`，且 `webmcpTools` 中包含 `oschina_*` 系列工具。
+- 需要执行草稿保存、人工审核后的批量发布流程。
+- 需要处理发布弹窗中的必填项（摘要、封面、原创声明等）。
+
+---
 
 ### 何时阅读 `domains/excalidraw.md`
 
